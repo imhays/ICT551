@@ -84,7 +84,7 @@
 
     <!-- Top Header Bar -->
     <header class="sticky top-0 z-20 w-full bg-white/90 dark:bg-forest-950/90 backdrop-blur-md border-b border-forest-300/40 dark:border-forest-800/80 shrink-0">
-      <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <div class="w-full px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F5F4EF] border border-forest-300/60 dark:border-forest-700/70 flex items-center justify-center shadow-md overflow-hidden p-0.5 shrink-0">
             <!-- Logo 4 SVG -->
@@ -142,18 +142,21 @@
     </header>
 
     <!-- Main Scrollable Viewport -->
-    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 app-scroll">
+    <main class="flex-1 w-full px-4 sm:px-6 lg:px-10 pt-5 pb-28 app-scroll">
 
       <!-- ==================== TAB 1: SANCTUARY ==================== -->
       <section id="tab-grove" class="tab-panel space-y-5">
-        <div class="flex items-center justify-between">
+        <div class="flex items-start justify-between gap-4">
           <div>
             <h2 class="font-display text-sm sm:text-lg text-forest-700 dark:text-forest-400 uppercase">Peaceful Koi Pond</h2>
             <p class="text-xs text-slate-500 dark:text-forest-300/70 mt-0.5">Reflect daily to keep your pond clear and koi calm.</p>
           </div>
-          <div class="flex items-center gap-1.5 bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-300 px-3 py-1.5 rounded-full text-xs font-bold">
-            <span>🔥</span>
-            <span id="streak-count">4</span> Days Streak
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 shrink-0">
+            <span class="text-sm">🔥</span>
+            <div class="leading-tight text-right">
+              <p class="font-display text-xs text-amber-600 dark:text-amber-400"><span id="streak-count">4</span> DAYS</p>
+              <p class="text-[10px] text-slate-500 dark:text-forest-300/70">Calm Streak</p>
+            </div>
           </div>
         </div>
 
@@ -450,7 +453,7 @@
 
     <!-- Bottom Tab Navigation Bar -->
     <nav class="fixed bottom-0 inset-x-0 bg-white/95 dark:bg-forest-950/95 backdrop-blur-md border-t border-forest-300/40 dark:border-forest-800 z-30">
-      <div class="w-full max-w-5xl mx-auto px-2 py-2 flex items-center justify-around">
+      <div class="w-full px-2 sm:px-6 lg:px-10 py-2 flex items-center justify-around">
         <button type="button" onclick="switchTab('grove')" data-tab="grove" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl text-forest-700 dark:text-forest-400 font-bold transition">
           <i data-lucide="waves" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           <span class="text-[10px] sm:text-xs">Sanctuary</span>
@@ -593,23 +596,23 @@
       state[group] = value;
       document.querySelectorAll(`.chip-${group}`).forEach(b => {
         b.classList.remove('border-forest-500', 'bg-forest-500/15', 'text-forest-800', 'dark:text-forest-200');
-        b.classList.add('border-slate-200', 'dark:border-forest-800', 'bg-forest-50/50', 'dark:bg-forest-900');
+        b.classList.add('border-slate-200', 'dark:border-forest-800', 'bg-forest-50/50', 'dark:bg-forest-900', 'text-slate-700', 'dark:text-forest-100');
       });
-      el.classList.remove('border-slate-200', 'dark:border-forest-800', 'bg-forest-50/50', 'dark:bg-forest-900');
+      el.classList.remove('border-slate-200', 'dark:border-forest-800', 'bg-forest-50/50', 'dark:bg-forest-900', 'text-slate-700', 'dark:text-forest-100');
       el.classList.add('border-forest-500', 'bg-forest-500/15', 'text-forest-800', 'dark:text-forest-200');
     }
 
     function selectBehavior(type, el) {
       state.behavior = type;
       document.querySelectorAll('.behavior-btn').forEach(b => {
-        b.classList.remove('border-2', 'border-forest-500', 'bg-forest-500/15', 'border-amber-500', 'bg-amber-500/15');
-        b.classList.add('border', 'border-slate-200', 'dark:border-forest-800', 'bg-forest-50/50', 'dark:bg-forest-900');
+        b.classList.remove('border-2', 'border-forest-500', 'bg-forest-500/15', 'text-forest-800', 'dark:text-forest-200', 'border-amber-500', 'bg-amber-500/15', 'text-amber-800', 'dark:text-amber-200');
+        b.classList.add('border', 'border-slate-200', 'dark:border-forest-800', 'bg-forest-50/50', 'dark:bg-forest-900', 'text-slate-700', 'dark:text-forest-100');
       });
-      el.classList.remove('border', 'border-slate-200', 'dark:border-forest-800', 'bg-forest-50/50', 'dark:bg-forest-900');
+      el.classList.remove('border', 'border-slate-200', 'dark:border-forest-800', 'bg-forest-50/50', 'dark:bg-forest-900', 'text-slate-700', 'dark:text-forest-100');
       if (type === 'good') {
-        el.classList.add('border-2', 'border-forest-500', 'bg-forest-500/15');
+        el.classList.add('border-2', 'border-forest-500', 'bg-forest-500/15', 'text-forest-800', 'dark:text-forest-200');
       } else {
-        el.classList.add('border-2', 'border-amber-500', 'bg-amber-500/15');
+        el.classList.add('border-2', 'border-amber-500', 'bg-amber-500/15', 'text-amber-800', 'dark:text-amber-200');
       }
     }
 
@@ -678,12 +681,12 @@
       if (chosen.correct) {
         state.points += 30;
         state.scenariosMastered = Math.min(scenarios.length, state.scenariosMastered + 1);
-        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed border border-forest-500/50 bg-forest-500/15 text-forest-800 dark:text-forest-200';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed border border-forest-500/50 bg-forest-500/20 text-forest-700 dark:text-forest-100';
         fb.innerHTML = `<strong>🪷 +30 Patience Points!</strong> ${chosen.feedback}`;
         showToast('🌟', '+30 Points earned! Great queue empathy.');
         updateUI();
       } else {
-        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed border border-amber-500/50 bg-amber-500/15 text-amber-900 dark:text-amber-200';
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed border border-amber-500/50 bg-amber-500/20 text-amber-900 dark:text-amber-100';
         fb.innerHTML = `<strong>💡 Empathy Tip:</strong> ${chosen.feedback}`;
       }
       document.getElementById('next-quiz-btn').classList.remove('hidden');
